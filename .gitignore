@@ -1,0 +1,37 @@
+# Local runtime secrets & database credentials (never commit)
+.env
+.env.*
+!.env.example
+config.inc.php
+config.inc.php.bak
+patched/config/database.php
+*.local.php
+*.secret
+
+# Local database dumps & SQLite scratch files
+*.sql.local
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs & temporary artifacts
+*.log
+tmp/
+temp/
+logs/
+
+# Python test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
