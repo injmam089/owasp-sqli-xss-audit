@@ -1,0 +1,62 @@
+﻿--- GET http://127.0.0.1:8088/index.php ---
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8088
+Date: Fri, 27 Nov 2026 09:36:30 GMT
+Connection: close
+Content-Type: text/html; charset=UTF-8
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Cache-Control: no-store, no-cache, must-revalidate
+
+--- GET http://127.0.0.1:8088/sqli_patched.php?id=1 ---
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8088
+Date: Fri, 27 Nov 2026 09:36:30 GMT
+Connection: close
+Content-Type: text/html; charset=UTF-8
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Cache-Control: no-store, no-cache, must-revalidate
+
+--- GET http://127.0.0.1:8088/sqli_patched.php?id=abc ---
+HTTP/1.1 400 Bad Request
+Host: 127.0.0.1:8088
+Date: Fri, 27 Nov 2026 09:36:30 GMT
+Connection: close
+Content-Type: text/html; charset=UTF-8
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Cache-Control: no-store, no-cache, must-revalidate
+
+--- GET http://127.0.0.1:8088/xss_reflected_patched.php?name=Alice ---
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8088
+Date: Fri, 27 Nov 2026 09:36:30 GMT
+Connection: close
+Content-Type: text/html; charset=UTF-8
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Cache-Control: no-store, no-cache, must-revalidate
+
+--- GET http://127.0.0.1:8088/xss_stored_patched.php ---
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8088
+Date: Fri, 27 Nov 2026 09:36:30 GMT
+Connection: close
+Content-Type: text/html; charset=UTF-8
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Set-Cookie: PHPSESSID=lnkt0tf5fqi7f8i2ei7hgb8dna; path=/; HttpOnly; SameSite=Lax
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache

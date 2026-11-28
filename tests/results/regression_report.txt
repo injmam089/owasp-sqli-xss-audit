@@ -1,0 +1,45 @@
+Phase 6 Automated Regression Suite Output
+Timestamp (UTC): 2026-11-27T09:36:30+00:00
+Target: http://127.0.0.1:8088
+PHP Version: 8.3.37
+Totals: total=39, passed=39, failed=0, skipped=0
+------------------------------------------------------------------------
+[PASS] HDR-01 (Security Headers & CSP) — Verify HTTP headers and zero inline script/style on /index.php | HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0
+[PASS] HDR-02 (Security Headers & CSP) — Verify HTTP headers and zero inline script/style on /sqli_patched.php?id=abc | HTTP 400, header_issues=none, scripts=0, styles=0, event_attrs=0
+[PASS] HDR-03 (Security Headers & CSP) — Verify HTTP headers and zero inline script/style on /xss_reflected_patched.php?name=Alice | HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0
+[PASS] HDR-04 (Security Headers & CSP) — Verify HTTP headers and zero inline script/style on /xss_stored_patched.php | HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0
+[PASS] HDR-05 (Security Headers & CSP) — Verify external CSS asset loads cleanly under style-src self | HTTP 200, bytes=2263
+[PASS] SQLI-00 (SQL Injection) — Verify native MySQL prepared statements (emulation disabled) | ATTR_EMULATE_PREPARES=0
+[PASS] SQLI-01 (SQL Injection) — Verify valid numeric ID=1 returns matching row from MySQL dvwa_patched | HTTP 200, matched Alice Admin=yes
+[PASS] SQLI-02 (SQL Injection) — Verify valid nonexistent ID=999 fails gracefully without DB disclosure | HTTP 404, clean 404 notice, leaks=none
+[PASS] SQLI-03 (SQL Injection) — Reject Float value safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-04 (SQL Injection) — Reject Scientific notation safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-05 (SQL Injection) — Reject Negative integer safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-06 (SQL Injection) — Reject Zero integer safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-07 (SQL Injection) — Reject Non-numeric letters safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-08 (SQL Injection) — Reject Quoted boolean condition safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-09 (SQL Injection) — Reject Unquoted boolean condition safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-10 (SQL Injection) — Reject UNION metacharacters safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-11 (SQL Injection) — Reject Semicolon SQL metacharacters safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-12 (SQL Injection) — Reject Bare single quote safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-13 (SQL Injection) — Reject Array parameter ?id[]=1 safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-14 (SQL Injection) — Reject Empty id parameter safely without SQL execution | HTTP 400, leaks=none
+[PASS] SQLI-15 (SQL Injection) — Verify missing id parameter renders blank lookup form cleanly | HTTP 200, clean blank form
+[PASS] SQLI-16 (Error Handling) — Verify PDOException internal details are masked from client response | HTTP 500, masked error=Unable to complete the lookup right now. Please check local database configuration.
+[PASS] RXSS-01 (Reflected XSS) — Verify ordinary text greeting renders normally | HTTP 200, scripts=0
+[PASS] RXSS-02 (Reflected XSS) — Verify HTML special characters encode safely and preserve visible text | HTTP 200, textContent=Hello A & B < C > D
+[PASS] RXSS-03 (Reflected XSS) — Verify single and double quotes are entity-encoded in body and input value attribute | HTTP 200, event_attrs=0
+[PASS] RXSS-04 (Reflected XSS) — Neutralize Lowercase script tag via HTML entity encoding | HTTP 200, scripts=0, imgs=0, svgs=0, events=0
+[PASS] RXSS-05 (Reflected XSS) — Neutralize Mixed-case script tag via HTML entity encoding | HTTP 200, scripts=0, imgs=0, svgs=0, events=0
+[PASS] RXSS-06 (Reflected XSS) — Neutralize Image event-handler tag via HTML entity encoding | HTTP 200, scripts=0, imgs=0, svgs=0, events=0
+[PASS] RXSS-07 (Reflected XSS) — Neutralize SVG onload tag via HTML entity encoding | HTTP 200, scripts=0, imgs=0, svgs=0, events=0
+[PASS] RXSS-08 (Reflected XSS) — Neutralize Attribute breakout attempt via HTML entity encoding | HTTP 200, scripts=0, imgs=0, svgs=0, events=0
+[PASS] RXSS-09 (Reflected XSS) — Reject array query parameter ?name[]=test without PHP TypeError | HTTP 400, leaks=none
+[PASS] RXSS-10 (Reflected XSS) — Reject invalid UTF-8 byte sequence safely with ENT_SUBSTITUTE fallback | HTTP 400, clean UTF-8 error
+[PASS] RXSS-11 (Reflected XSS) — Reject excessively long name (> 100 chars) | HTTP 400
+[PASS] SXSS-01 (CSRF & Session) — Verify session cookie flags and 256-bit hex CSRF token generation | HTTP 200, cookie_flags=ok, token_len=64
+[PASS] SXSS-02 (CSRF) — Reject POST submission with missing CSRF token | HTTP 403
+[PASS] SXSS-03 (CSRF) — Reject POST submission with mismatched CSRF token | HTTP 403
+[PASS] SXSS-04 (Input Validation) — Reject oversized txtName (>100) and mtxMessage (>300) server-side | name_status=400, msg_status=400
+[PASS] SXSS-05 (Stored XSS) — Preserve canonical punctuation in DB and render single-encoded HTML on reload | HTTP 200, canonical_db=yes, single_encoded=yes
+[PASS] SXSS-06 (Stored XSS) — Neutralize persistent script/event tags in both txtName and mtxMessage across fresh reload | POST=200, GET=200, scripts=0, imgs=0, events=0

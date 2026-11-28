@@ -1,0 +1,362 @@
+{
+    "timestamp": "2026-11-27T09:36:30+00:00",
+    "base_url": "http://127.0.0.1:8088",
+    "php": "8.3.37",
+    "total": 39,
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0,
+    "results": [
+        {
+            "id": "HDR-01",
+            "category": "Security Headers & CSP",
+            "objective": "Verify HTTP headers and zero inline script/style on /index.php",
+            "input": "GET /index.php",
+            "expected": "HTTP 200, strict CSP/nosniff/DENY, no X-Powered-By, 0 inline scripts/styles",
+            "actual": "HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0",
+            "status": "PASS"
+        },
+        {
+            "id": "HDR-02",
+            "category": "Security Headers & CSP",
+            "objective": "Verify HTTP headers and zero inline script/style on /sqli_patched.php?id=abc",
+            "input": "GET /sqli_patched.php?id=abc",
+            "expected": "HTTP 400, strict CSP/nosniff/DENY, no X-Powered-By, 0 inline scripts/styles",
+            "actual": "HTTP 400, header_issues=none, scripts=0, styles=0, event_attrs=0",
+            "status": "PASS"
+        },
+        {
+            "id": "HDR-03",
+            "category": "Security Headers & CSP",
+            "objective": "Verify HTTP headers and zero inline script/style on /xss_reflected_patched.php?name=Alice",
+            "input": "GET /xss_reflected_patched.php?name=Alice",
+            "expected": "HTTP 200, strict CSP/nosniff/DENY, no X-Powered-By, 0 inline scripts/styles",
+            "actual": "HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0",
+            "status": "PASS"
+        },
+        {
+            "id": "HDR-04",
+            "category": "Security Headers & CSP",
+            "objective": "Verify HTTP headers and zero inline script/style on /xss_stored_patched.php",
+            "input": "GET /xss_stored_patched.php",
+            "expected": "HTTP 200, strict CSP/nosniff/DENY, no X-Powered-By, 0 inline scripts/styles",
+            "actual": "HTTP 200, header_issues=none, scripts=0, styles=0, event_attrs=0",
+            "status": "PASS"
+        },
+        {
+            "id": "HDR-05",
+            "category": "Security Headers & CSP",
+            "objective": "Verify external CSS asset loads cleanly under style-src self",
+            "input": "GET /assets/style.css",
+            "expected": "HTTP 200 CSS stylesheet",
+            "actual": "HTTP 200, bytes=2263",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-00",
+            "category": "SQL Injection",
+            "objective": "Verify native MySQL prepared statements (emulation disabled)",
+            "input": "PDO::ATTR_EMULATE_PREPARES",
+            "expected": "false / 0",
+            "actual": "ATTR_EMULATE_PREPARES=0",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-01",
+            "category": "SQL Injection",
+            "objective": "Verify valid numeric ID=1 returns matching row from MySQL dvwa_patched",
+            "input": "GET /sqli_patched.php?id=1",
+            "expected": "HTTP 200 with Alice Admin",
+            "actual": "HTTP 200, matched Alice Admin=yes",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-02",
+            "category": "SQL Injection",
+            "objective": "Verify valid nonexistent ID=999 fails gracefully without DB disclosure",
+            "input": "GET /sqli_patched.php?id=999",
+            "expected": "HTTP 404 generic not-found message, zero SQL details",
+            "actual": "HTTP 404, clean 404 notice, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-03",
+            "category": "SQL Injection",
+            "objective": "Reject Float value safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=1.5",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-04",
+            "category": "SQL Injection",
+            "objective": "Reject Scientific notation safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=1e2",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-05",
+            "category": "SQL Injection",
+            "objective": "Reject Negative integer safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=-1",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-06",
+            "category": "SQL Injection",
+            "objective": "Reject Zero integer safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=0",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-07",
+            "category": "SQL Injection",
+            "objective": "Reject Non-numeric letters safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=abc",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-08",
+            "category": "SQL Injection",
+            "objective": "Reject Quoted boolean condition safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=1%27%20OR%20%271%27%3D%271",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-09",
+            "category": "SQL Injection",
+            "objective": "Reject Unquoted boolean condition safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=1%20OR%201%3D1",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-10",
+            "category": "SQL Injection",
+            "objective": "Reject UNION metacharacters safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=1%27%20UNION%20SELECT%201%2C2%2C3%20%23",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-11",
+            "category": "SQL Injection",
+            "objective": "Reject Semicolon SQL metacharacters safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=%27%3B%20DROP%20TABLE%20users%3B--",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-12",
+            "category": "SQL Injection",
+            "objective": "Reject Bare single quote safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=%27",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-13",
+            "category": "SQL Injection",
+            "objective": "Reject Array parameter ?id[]=1 safely without SQL execution",
+            "input": "GET /sqli_patched.php?id%5B%5D=1",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-14",
+            "category": "SQL Injection",
+            "objective": "Reject Empty id parameter safely without SQL execution",
+            "input": "GET /sqli_patched.php?id=",
+            "expected": "HTTP 400 validation error, 0 rows, 0 SQL/PHP leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-15",
+            "category": "SQL Injection",
+            "objective": "Verify missing id parameter renders blank lookup form cleanly",
+            "input": "GET /sqli_patched.php",
+            "expected": "HTTP 200 form without error or rows",
+            "actual": "HTTP 200, clean blank form",
+            "status": "PASS"
+        },
+        {
+            "id": "SQLI-16",
+            "category": "Error Handling",
+            "objective": "Verify PDOException internal details are masked from client response",
+            "input": "Simulated PDOException inside handle_sqli_lookup",
+            "expected": "HTTP 500 generic message with zero SQLSTATE/table/path disclosure",
+            "actual": "HTTP 500, masked error=Unable to complete the lookup right now. Please check local database configuration.",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-01",
+            "category": "Reflected XSS",
+            "objective": "Verify ordinary text greeting renders normally",
+            "input": "GET ?name=Alice",
+            "expected": "HTTP 200 with Hello Alice, 0 injected nodes",
+            "actual": "HTTP 200, scripts=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-02",
+            "category": "Reflected XSS",
+            "objective": "Verify HTML special characters encode safely and preserve visible text",
+            "input": "GET ?name=A & B < C > D",
+            "expected": "HTML entities &amp; &lt; &gt; in source; DOM textContent=Hello A & B < C > D",
+            "actual": "HTTP 200, textContent=Hello A & B < C > D",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-03",
+            "category": "Reflected XSS",
+            "objective": "Verify single and double quotes are entity-encoded in body and input value attribute",
+            "input": "GET ?name=O'Connor \"Team\"",
+            "expected": "Entities &#039; and &quot; in both body and value attribute",
+            "actual": "HTTP 200, event_attrs=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-04",
+            "category": "Reflected XSS",
+            "objective": "Neutralize Lowercase script tag via HTML entity encoding",
+            "input": "GET ?name=<script>alert('XSS-TEST')</script>",
+            "expected": "HTTP 200, 0 active DOM elements/events, literal text rendered safely",
+            "actual": "HTTP 200, scripts=0, imgs=0, svgs=0, events=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-05",
+            "category": "Reflected XSS",
+            "objective": "Neutralize Mixed-case script tag via HTML entity encoding",
+            "input": "GET ?name=<ScRiPt>alert(1)</ScRiPt>",
+            "expected": "HTTP 200, 0 active DOM elements/events, literal text rendered safely",
+            "actual": "HTTP 200, scripts=0, imgs=0, svgs=0, events=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-06",
+            "category": "Reflected XSS",
+            "objective": "Neutralize Image event-handler tag via HTML entity encoding",
+            "input": "GET ?name=<img src=x onerror=alert(1)>",
+            "expected": "HTTP 200, 0 active DOM elements/events, literal text rendered safely",
+            "actual": "HTTP 200, scripts=0, imgs=0, svgs=0, events=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-07",
+            "category": "Reflected XSS",
+            "objective": "Neutralize SVG onload tag via HTML entity encoding",
+            "input": "GET ?name=<svg onload=alert(1)>",
+            "expected": "HTTP 200, 0 active DOM elements/events, literal text rendered safely",
+            "actual": "HTTP 200, scripts=0, imgs=0, svgs=0, events=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-08",
+            "category": "Reflected XSS",
+            "objective": "Neutralize Attribute breakout attempt via HTML entity encoding",
+            "input": "GET ?name=\" onmouseover=\"alert(1)",
+            "expected": "HTTP 200, 0 active DOM elements/events, literal text rendered safely",
+            "actual": "HTTP 200, scripts=0, imgs=0, svgs=0, events=0",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-09",
+            "category": "Reflected XSS",
+            "objective": "Reject array query parameter ?name[]=test without PHP TypeError",
+            "input": "GET ?name[]=test",
+            "expected": "HTTP 400 validation error, 0 PHP error leaks",
+            "actual": "HTTP 400, leaks=none",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-10",
+            "category": "Reflected XSS",
+            "objective": "Reject invalid UTF-8 byte sequence safely with ENT_SUBSTITUTE fallback",
+            "input": "GET ?name=%FF%FE%FD",
+            "expected": "HTTP 400 invalid UTF-8 message, 0 PHP errors",
+            "actual": "HTTP 400, clean UTF-8 error",
+            "status": "PASS"
+        },
+        {
+            "id": "RXSS-11",
+            "category": "Reflected XSS",
+            "objective": "Reject excessively long name (> 100 chars)",
+            "input": "GET ?name=(101 chars)",
+            "expected": "HTTP 400 max length error",
+            "actual": "HTTP 400",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-01",
+            "category": "CSRF & Session",
+            "objective": "Verify session cookie flags and 256-bit hex CSRF token generation",
+            "input": "GET /xss_stored_patched.php",
+            "expected": "HTTP 200, Set-Cookie HttpOnly + SameSite=Lax, 64-hex csrf_token",
+            "actual": "HTTP 200, cookie_flags=ok, token_len=64",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-02",
+            "category": "CSRF",
+            "objective": "Reject POST submission with missing CSRF token",
+            "input": "POST without csrf_token",
+            "expected": "HTTP 403 CSRF error, no DB insert",
+            "actual": "HTTP 403",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-03",
+            "category": "CSRF",
+            "objective": "Reject POST submission with mismatched CSRF token",
+            "input": "POST with tampered csrf_token",
+            "expected": "HTTP 403 CSRF error, no DB insert",
+            "actual": "HTTP 403",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-04",
+            "category": "Input Validation",
+            "objective": "Reject oversized txtName (>100) and mtxMessage (>300) server-side",
+            "input": "POST txtName=101 chars; POST mtxMessage=301 chars",
+            "expected": "HTTP 400 validation errors for both",
+            "actual": "name_status=400, msg_status=400",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-05",
+            "category": "Stored XSS",
+            "objective": "Preserve canonical punctuation in DB and render single-encoded HTML on reload",
+            "input": "POST txtName=\"O'Reilly & Co\", mtxMessage=\"Legit \"quotes\" & <3 text\" + reload",
+            "expected": "HTTP 200, raw canonical DB row, single-pass HTML entities (no double-encoding)",
+            "actual": "HTTP 200, canonical_db=yes, single_encoded=yes",
+            "status": "PASS"
+        },
+        {
+            "id": "SXSS-06",
+            "category": "Stored XSS",
+            "objective": "Neutralize persistent script/event tags in both txtName and mtxMessage across fresh reload",
+            "input": "POST script/img payloads in txtName & mtxMessage + fresh session GET",
+            "expected": "HTTP 200, 0 active DOM scripts/imgs/events, literal escaped text rendered",
+            "actual": "POST=200, GET=200, scripts=0, imgs=0, events=0",
+            "status": "PASS"
+        }
+    ]
+}
