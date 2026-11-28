@@ -1,0 +1,184 @@
+name: Security CI Verification
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'feat/**'
+      - 'ci/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-ci:
+    name: PHP 8.3 + MySQL 8.4 Security & Regression Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Clear stale committed test reports before checks can fail
+        run: |
+          set -euo pipefail
+          rm -f tests/results/regression_report.json
+          rm -f tests/results/regression_report.txt
+          rm -f tests/results/db_privilege_report.json
+          rm -f tests/results/php_server_stderr.log
+
+      - name: Set up PHP 8.3 with required extensions
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: pdo, pdo_mysql, curl, dom, libxml, mbstring, json, filter, pcre, session, openssl
+          coverage: none
+
+      - name: Verify PHP syntax across all source files and exclude local credential file
+        run: |
+          set -euo pipefail
+          if [ -e patched/config/database.php ]; then
+            echo "ERROR: Local patched/config/database.php must never exist in repository checkout."
+            exit 1
+          fi
+          php_count=0
+          while IFS= read -r -d '' php_file; do
+            php -l "$php_file"
+            php_count=$((php_count + 1))
+          done < <(find . -path './.git' -prune -o -path './patched/config/database.php' -prune -o -type f -name '*.php' -print0)
+          if [ "$php_count" -eq 0 ]; then
+            echo "ERROR: No PHP source files found."
+            exit 1
+          fi
+          echo "Verified PHP syntax cleanly across $php_count file(s)."
+
+      - name: Run CI helper self-tests (failure-path summary & privilege parser checks)
+        run: |
+          set -euo pipefail
+          php tests/ci/test_ci_helpers.php
+
+      - name: Launch isolated MySQL 8.4 container and provision least-privilege user
+        id: init-db
+        run: |
+          set -euo pipefail
+          CI_ROOT_PASS="$(openssl rand -hex 24)"
+          CI_APP_PASS="$(openssl rand -hex 24)"
+          echo "::add-mask::${CI_ROOT_PASS}"
+          echo "::add-mask::${CI_APP_PASS}"
+
+          export MYSQL_ROOT_PASSWORD="${CI_ROOT_PASS}"
+          docker run -d \
+            --name ci-mysql84 \
+            --restart no \
+            -e MYSQL_ROOT_PASSWORD \
+            -p 127.0.0.1:3306:3306 \
+            mysql:8.4 >/dev/null
+
+          export PATCHED_DB_HOST="127.0.0.1"
+          export PATCHED_DB_PORT="3306"
+          export PATCHED_DB_NAME="dvwa_patched"
+
+          CI_ROOT_PASS="${CI_ROOT_PASS}" php tests/ci/wait_for_mysql.php
+
+          docker exec -i -e MYSQL_PWD="${CI_ROOT_PASS}" ci-mysql84 mysql -u root < lab-setup/schema-patched.sql
+
+          CI_ROOT_PASS="${CI_ROOT_PASS}" CI_APP_PASS="${CI_APP_PASS}" php tests/ci/provision_ci_db.php
+
+          {
+            echo "PATCHED_DB_HOST=127.0.0.1"
+            echo "PATCHED_DB_PORT=3306"
+            echo "PATCHED_DB_NAME=dvwa_patched"
+            echo "PATCHED_DB_USER=dvwa_patched_app"
+            printf "PATCHED_DB_PASS=%s\n" "${CI_APP_PASS}"
+            echo "PATCHED_BASE_URL=http://127.0.0.1:8088"
+          } >> "$GITHUB_ENV"
+
+          echo "Initialized isolated dvwa_patched schema and least-privilege application account."
+
+      - name: Start patched PHP application on loopback and wait for readiness
+        id: start-app
+        run: |
+          set -euo pipefail
+          nohup php -S 127.0.0.1:8088 -t patched > /tmp/patched-php-server.log 2>&1 &
+          server_pid=$!
+          echo "PATCHED_SERVER_PID=$server_pid" >> "$GITHUB_ENV"
+
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 2 http://127.0.0.1:8088/index.php -o /dev/null; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              echo "ERROR: Patched PHP server exited unexpectedly."
+              cat /tmp/patched-php-server.log || true
+              exit 1
+            fi
+            sleep 0.5
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            echo "ERROR: Timed out waiting for http://127.0.0.1:8088/index.php."
+            cat /tmp/patched-php-server.log || true
+            exit 1
+          fi
+          echo "Patched application listening on http://127.0.0.1:8088."
+
+      - name: Run 39-test security regression suite
+        id: regression
+        run: |
+          set -euo pipefail
+          php tests/run_regression_suite.php
+
+      - name: Verify least-privilege database grants as application user
+        id: priv-check
+        if: (success() || failure()) && steps.init-db.outcome == 'success'
+        run: |
+          set -euo pipefail
+          php tests/ci/verify_db_privileges.php
+
+      - name: Stop temporary PHP server and collect redacted server logs on failure
+        if: always()
+        run: |
+          if [ -n "${PATCHED_SERVER_PID:-}" ]; then
+            kill "${PATCHED_SERVER_PID}" 2>/dev/null || true
+            sleep 0.2
+          fi
+          if [ "${{ job.status }}" != "success" ] && [ -f /tmp/patched-php-server.log ]; then
+            echo "--- Tail of PHP server diagnostics (/tmp/patched-php-server.log) ---"
+            if [ -n "${PATCHED_DB_PASS:-}" ]; then
+              sed "s/${PATCHED_DB_PASS}/[REDACTED]/g" /tmp/patched-php-server.log > tests/results/php_server_stderr.log || true
+            else
+              cp /tmp/patched-php-server.log tests/results/php_server_stderr.log || true
+            fi
+            tail -n 100 tests/results/php_server_stderr.log || true
+          fi
+          docker rm -f ci-mysql84 2>/dev/null || true
+
+      - name: Render GitHub Actions step summary
+        if: always()
+        env:
+          REGRESSION_STEP_OUTCOME: ${{ steps.regression.outcome }}
+          PRIVILEGE_STEP_OUTCOME: ${{ steps.priv-check.outcome }}
+        run: |
+          php tests/ci/render_step_summary.php >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload CI results and diagnostic artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: week8-security-ci-results
+          path: tests/results/
+          if-no-files-found: warn
+          retention-days: 14
