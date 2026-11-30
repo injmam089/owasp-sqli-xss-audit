@@ -1,6 +1,6 @@
-<div align="center">
-
 # 🛡️ Week 8 — OWASP Top 10 Vulnerability Audit & Defensive Code Remediation
+
+<div align="center">
 
 <p>
   <img src="https://img.shields.io/badge/PHP-8.3.37-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3.37" />
@@ -14,8 +14,8 @@
   <img src="https://img.shields.io/badge/Regression%20Tests-39%2F39%20Passing-brightgreen?style=for-the-badge" alt="39 of 39 regression tests passing" />
   <img src="https://img.shields.io/badge/CI%20DB%20Checks-9%2F9%20Passing-brightgreen?style=for-the-badge" alt="9 of 9 CI database privilege checks passing" />
   <img src="https://img.shields.io/badge/Project%20Phases-8%2F8%20Complete-blue?style=for-the-badge" alt="Eight project phases complete" />
-  <a href="https://github.com/injmam089/week-8-owasp-vulnerability-audit/actions/workflows/ci.yml">
-    <img src="https://github.com/injmam089/week-8-owasp-vulnerability-audit/actions/workflows/ci.yml/badge.svg?branch=main" alt="Security CI Verification" />
+  <a href="https://github.com/injmam089/owasp-sqli-xss-audit/actions/workflows/ci.yml">
+    <img src="https://github.com/injmam089/owasp-sqli-xss-audit/actions/workflows/ci.yml/badge.svg?branch=main" alt="Security CI Verification" />
   </a>
 </p>
 
@@ -24,13 +24,13 @@
 *GetIntern — 8-Week Practical Cybersecurity Internship | Week 8 Capstone*
 
 <p>
-  <a href="#overview">🎯 Overview</a> &nbsp;·&nbsp;
-  <a href="#architecture">🧱 Architecture</a> &nbsp;·&nbsp;
-  <a href="#coverage">🔍 Findings</a> &nbsp;·&nbsp;
-  <a href="#remediation">🔧 Fixes</a> &nbsp;·&nbsp;
-  <a href="#phase-8">⚙️ CI/CD</a> &nbsp;·&nbsp;
-  <a href="#evidence">📸 Evidence</a> &nbsp;·&nbsp;
-  <a href="#setup">💻 Run it</a> &nbsp;·&nbsp;
+  <a href="#overview">🎯 Overview</a> ·
+  <a href="#architecture">🧱 Architecture</a> ·
+  <a href="#coverage">🔍 Findings</a> ·
+  <a href="#remediation">🔧 Fixes</a> ·
+  <a href="#phase-8">⚙️ CI/CD</a> ·
+  <a href="#evidence">📸 Evidence</a> ·
+  <a href="#setup">💻 Run it</a> ·
   <a href="#limitations">🚧 Limitations</a>
 </p>
 
@@ -156,10 +156,10 @@ flowchart LR
 
 ### 5.2 Static Source Audit Findings (Phase 3) vs. Dynamic Status (Phase 4)
 
-**Legend:** &nbsp; 🔴 weakness found in source &nbsp;·&nbsp; ✅ confirmed locally &nbsp;·&nbsp; 🟡 inconclusive
+**Legend:** 🔴 weakness found in source · ✅ confirmed locally · 🟡 inconclusive
 
 <details>
-<summary><b>💉 SQL Injection (<code>sqli</code>)</b> — <code>CWE-89</code>, <code>CWE-209</code> &nbsp;·&nbsp; ✅ <code>low</code> confirmed &nbsp;·&nbsp; 🟡 active probes for <code>medium</code>/<code>high</code>/<code>impossible</code> inconclusive</summary>
+<summary><b>💉 SQL Injection (<code>sqli</code>)</b> — <code>CWE-89</code>, <code>CWE-209</code> · ✅ <code>low</code> confirmed · 🟡 active probes for <code>medium</code>/<code>high</code>/<code>impossible</code> inconclusive</summary>
 
 <br>
 
@@ -180,7 +180,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🪞 Reflected XSS (<code>xss_r</code>)</b> — <code>CWE-79</code>, <code>CWE-693</code>, <code>CWE-598</code> &nbsp;·&nbsp; ✅ baselines confirmed &nbsp;·&nbsp; 🟡 active exploit tests inconclusive</summary>
+<summary><b>🪞 Reflected XSS (<code>xss_r</code>)</b> — <code>CWE-79</code>, <code>CWE-693</code>, <code>CWE-598</code> · ✅ baselines confirmed · 🟡 active exploit tests inconclusive</summary>
 
 <br>
 
@@ -199,7 +199,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>📝 Stored XSS (<code>xss_s</code>)</b> — <code>CWE-79</code>, <code>CWE-602</code>, <code>CWE-352</code> &nbsp;·&nbsp; ✅ read-only check confirmed &nbsp;·&nbsp; 🟡 active tests inconclusive</summary>
+<summary><b>📝 Stored XSS (<code>xss_s</code>)</b> — <code>CWE-79</code>, <code>CWE-602</code>, <code>CWE-352</code> · ✅ read-only check confirmed · 🟡 active tests inconclusive</summary>
 
 <br>
 
@@ -330,51 +330,52 @@ Phase 8 adds a repeatable CI pipeline to validate the patched application in a c
 ### 8.2 Recorded live run
 
 <details>
-  <summary><strong>✅ Successful GitHub Actions run — 28 November 2026</strong></summary>
+<summary><strong>✅ Successful GitHub Actions run — 28 November 2026</strong></summary>
 
-  <br>
+<br>
 
-  | Field | Recorded result |
-  |---|---|
-  | Workflow | Security CI Verification |
-  | Branch | `main` |
-  | Commit | [`9df2153`](https://github.com/injmam089/week-8-owasp-vulnerability-audit/commit/9df2153df7391e829187a68c5c7f915cafd8d6ad) |
-  | Run ID | `46148371336` |
-  | Overall status | ✅ **Success** |
-  | Duration | 33 seconds |
-  | Uploaded artifacts | 1 |
-  | Regression suite | ✅ **39/39 passed, 0 failed, 0 skipped** |
-  | CI database privilege checks | ✅ **9/9 passed, 0 failed** |
+| Field | Recorded result |
+|---|---|
+| Workflow | Security CI Verification |
+| Branch | `main` |
+| Commit | [`9df2153`](https://github.com/injmam089/owasp-sqli-xss-audit/commit/9df2153df7391e829187a68c5c7f915cafd8d6ad) |
+| Run ID | `46148371336` |
+| Overall status | ✅ **Success** |
+| Duration | 33 seconds |
+| Uploaded artifacts | 1 |
+| Regression suite | ✅ **39/39 passed, 0 failed, 0 skipped** |
+| CI database privilege checks | ✅ **9/9 passed, 0 failed** |
 
-  **Regression test categories recorded by the run:**
+**Regression test categories recorded by the run:**
 
-  | Category | Result |
-  |---|---:|
-  | Security Headers & CSP | 5/5 |
-  | SQL Injection | 16/16 |
-  | Error Handling | 1/1 |
-  | Reflected XSS | 11/11 |
-  | CSRF & Session | 1/1 |
-  | CSRF | 2/2 |
-  | Input Validation | 1/1 |
-  | Stored XSS | 2/2 |
-  | **Total** | **39/39** |
+| Category | Result |
+|---|---:|
+| Security Headers & CSP | 5/5 |
+| SQL Injection | 16/16 |
+| Error Handling | 1/1 |
+| Reflected XSS | 11/11 |
+| CSRF & Session | 1/1 |
+| CSRF | 2/2 |
+| Input Validation | 1/1 |
+| Stored XSS | 2/2 |
+| **Total** | **39/39** |
 
-  **CI database privilege checks (9/9):**
+**CI database privilege checks (9/9):**
 
-  - ✅ The application connected as `dvwa_patched_app`, not as `root`.
-  - ✅ Required `SELECT` privileges on the `users` and `guestbook` tables were usable.
-  - ✅ Required `INSERT` privilege on `guestbook` was usable.
-  - ✅ `UPDATE`, `DELETE`, and `DROP` operations were denied for the application account.
-  - ✅ `SHOW GRANTS` matched the intended restricted permissions.
-  - ✅ The `LOAD_FILE()` check returned no file content; the grants inspection independently confirmed the absence of the global `FILE` privilege.
+- ✅ The application connected as `dvwa_patched_app`, not as `root`.
+- ✅ Required `SELECT` privileges on the `users` and `guestbook` tables were usable.
+- ✅ Required `INSERT` privilege on `guestbook` was usable.
+- ✅ `UPDATE`, `DELETE`, and `DROP` operations were denied for the application account.
+- ✅ `SHOW GRANTS` matched the intended restricted permissions.
+- ✅ The `LOAD_FILE()` check returned no file content; the grants inspection independently confirmed the absence of the global `FILE` privilege.
 
-  **Important:** The uploaded artifact is supporting evidence, not itself proof of success. The success status and the test outcomes above are taken from the recorded workflow summary.
+**Important:** The uploaded artifact is supporting evidence, not itself proof of success. The success status and the test outcomes above are taken from the recorded workflow summary.
+
 </details>
 
 <div align="center">
 
-[![Run](https://img.shields.io/badge/View-Successful%20Actions%20Run-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/injmam089/week-8-owasp-vulnerability-audit/actions/runs/46148371336)
+[![Run](https://img.shields.io/badge/View-Successful%20Actions%20Run-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/injmam089/owasp-sqli-xss-audit/actions/runs/46148371336)
 [![Workflow](https://img.shields.io/badge/View-CI%20Workflow%20File-0969da?style=for-the-badge&logo=github&logoColor=white)](.github/workflows/ci.yml)
 [![Plan](https://img.shields.io/badge/View-Phase%208%20Plan-8957e5?style=for-the-badge&logo=readthedocs&logoColor=white)](PHASE_8_CI_IMPLEMENTATION_PLAN.md)
 
@@ -435,7 +436,7 @@ The repository contains 11 genuine PNG screenshots across the lab setup, control
 ### Additional evidence
 
 - 📚 [Complete Screenshot & Evidence Index](screenshots/SCREENSHOT_INDEX.md) — all 11 PNG captures and the associated verification logs/reports.
-- ✅ [Successful Phase 8 GitHub Actions run](https://github.com/injmam089/week-8-owasp-vulnerability-audit/actions/runs/46148371336) — live CI summary and uploaded artifact.
+- ✅ [Successful Phase 8 GitHub Actions run](https://github.com/injmam089/owasp-sqli-xss-audit/actions/runs/46148371336) — live CI summary and uploaded artifact.
 
 ---
 
@@ -483,7 +484,7 @@ The repository contains 11 genuine PNG screenshots across the lab setup, control
 <summary><b>Click to expand the repository tree</b></summary>
 
 ```text
-week-8-owasp-vulnerability-audit/
+owasp-sqli-xss-audit/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                         # GitHub Actions security regression pipeline
@@ -666,7 +667,7 @@ The complete GitHub Actions workflow is defined in [`.github/workflows/ci.yml`](
 - 📘 [OWASP Top 10:2021 — A03:2021 Injection](https://owasp.org/Top10/A03_2021-Injection/)
 - 📘 [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
 - 📘 [OWASP Cross-Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
-- 📘 [OWASP Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- 📘 [OWASP Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 - 📗 [CWE-89: Improper Neutralization of Special Elements Used in an SQL Command](https://cwe.mitre.org/data/definitions/89.html)
 - 📗 [CWE-79: Improper Neutralization of Input During Web Page Generation](https://cwe.mitre.org/data/definitions/79.html)
 - 🧪 [Damn Vulnerable Web Application (DVWA) Official Repository](https://github.com/digininja/DVWA)
@@ -680,8 +681,10 @@ The complete GitHub Actions workflow is defined in [`.github/workflows/ci.yml`](
 BCA Student | Cybersecurity & Software Development
 
 [![GitHub](https://img.shields.io/badge/GitHub-injmam089-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/injmam089)
-[![Repository](https://img.shields.io/badge/Repository-Week%208%20OWASP%20Audit-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/injmam089/week-8-owasp-vulnerability-audit)
-[![CI](https://img.shields.io/badge/CI%20Verification-Successful%20Run-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/injmam089/week-8-owasp-vulnerability-audit/actions/runs/46148371336)
+
+[![Repository](https://img.shields.io/badge/Repository-Week%208%20OWASP%20Audit-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/injmam089/owasp-sqli-xss-audit)
+
+[![CI](https://img.shields.io/badge/CI%20Verification-Successful%20Run-2ea44f?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/injmam089/owasp-sqli-xss-audit/actions/runs/46148371336)
 
 ---
 
